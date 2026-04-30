@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Astana Guide | Гид по столице</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    :root {
+      --bg-body: #f5f7fa;
+      --bg-card: #ffffff;
+      --text-primary: #1a2a3a;
+      --text-secondary: #4a5b6e;
+      --accent: #e67e22;
+      --accent-dark: #d35400;
+      --hero-overlay: rgba(0, 0, 0, 0.5);
+      --border-light: #e2e8f0;
+      --footer-bg: #1a2a3a;
+      --footer-text: #cbd5e1;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e6;
+      --border-light: #334155;
+      --footer-bg: #020617;
+      --hero-overlay: rgba(0, 0, 0, 0.7);
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      height: 80vh;
+      min-height: 500px;
+      background: linear-gradient(var(--hero-overlay), var(--hero-overlay)),
+                  url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTykhFgcP7i8yDNTIhZCqJ9lRnZv6595EleQ&s');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .hero button {
+      background: var(--accent);
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .hero button:hover {
+      background: var(--accent-dark);
+      transform: scale(1.03);
+    }
+
+    #themeToggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      cursor: pointer;
+      z-index: 100;
+      color: white;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .card h3 {
+      padding: 1rem 1rem 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      padding: 0 1rem 1.2rem;
+      color: var(--text-secondary);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      max-width: 600px;
+      width: 90%;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      position: relative;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 1rem;
+      margin: 1rem 0;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .close {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .close:hover {
+      color: var(--accent);
+    }
+
+    .routes, .tips {
+      background: var(--bg-card);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      margin: 1rem auto;
+      border: 1px solid var(--border-light);
+    }
+
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 2rem 1rem; }
+      .modal-content { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <h1>🏙️ Открой Астану</h1>
+    <button onclick="scrollToPlaces()">Смотреть достопримечательности</button>
+  </div>
+  <button id="themeToggle" onclick="toggleTheme()">🌙</button>
+</header>
+
+<section id="places">
+  <h2>🏛️ Достопримечательности</h2>
+  <div class="cards">
+    <div class="card" onclick="openModal('modal1')">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEE25tqvp09PemuDNQTVaBW0F6n97pzUFwiw&s">
+      <h3>🏗️ Байтерек</h3>
+      <p>Главный символ Астаны. Высота 97 метров.</p>
+    </div>
+    <div class="card" onclick="openModal('modal2')">
+      <img src="https://visitnursultan.kz/upload/iblock/996/lah4drxxshkr6jfno2l58epvc53haguw.jpg" alt="Мечеть">
+      <h3>🕌 Хазрет Султан</h3>
+      <p>Одна из крупнейших мечетей Центральной Азии.</p>
+    </div>
+    <div class="card" onclick="openModal('modal3')">
+      <img src="https://s.zagranitsa.com/images/guides/20806/original/97e82fb7d5f68558503a496da87d93f4.jpg?1453281283" alt="Хан Шатыр">
+      <h3>⛺ Хан Шатыр</h3>
+      <p>Гигантский шатёр — торгово-развлекательный центр.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Модальные окна -->
+<div id="modal1" class="modal" onclick="closeModalOnBackground(event, 'modal1')">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal1')">&times;</span>
+    <h2>🗼 Байтерек</h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEE25tqvp09PemuDNQTVaBW0F6n97pzUFwiw&s">
+    <p>🌅 Башня Байтерек — символ Астаны. Высота: 97 метров. На смотровой площадке открывается панорамный вид на весь город. Отличное место для фото и вдохновения!</p>
+  </div>
+</div>
+
+<div id="modal2" class="modal" onclick="closeModalOnBackground(event, 'modal2')">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal2')">&times;</span>
+    <h2>🕌 Мечеть Хазрет Султан</h2>
+    <img src="https://visitnursultan.kz/upload/iblock/996/lah4drxxshkr6jfno2l58epvc53haguw.jpg" alt="Мечеть">
+    <p>🌟 Одна из крупнейших мечетей Центральной Азии. Построена с современными технологиями и классическим исламским дизайном. Вмещает до 10 000 верующих.</p>
+  </div>
+</div>
+
+<div id="modal3" class="modal" onclick="closeModalOnBackground(event, 'modal3')">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal3')">&times;</span>
+    <h2>⛺ Хан Шатыр</h2>
+    <img src="https://s.zagranitsa.com/images/guides/20806/original/97e82fb7d5f68558503a496da87d93f4.jpg?1453281283" alt="Хан Шатыр">
+    <p>🎢 Торгово-развлекательный центр в форме гигантского шатра. Здесь можно сделать покупки, покататься на аттракционах и даже позагорать на искусственном пляже!</p>
+  </div>
+</div>
+
+<section class="routes">
+  <h2>🗺️ Маршруты</h2>
+  <p>📍 <strong>1 день (пеший):</strong> Байтерек → Хан Шатыр → Набережная Нуржол → монумент «Қазақ Елі»</p>
+  <p>📍 <strong>2 дня (расширенный):</strong> Мечеть Хазрет Султан → Дворец мира → Ботанический сад → ЭКСПО-2017</p>
+</section>
+
+<section>
+  <h2>📸 Галерея</h2>
+  <div class="cards">
+    <div class="card"><img src="https://s.zagranitsa.com/images/articles/2279/870x486/7ad3d3f09f0968c82093a6250849e6e2.jpg?1449585078"></div>
+    <div class="card"><img src="https://cdn-kz.kursiv.media/wp-content/uploads/2025/09/10-4.jpg"></div>
+    <div class="card"><img src="https://extraguide.ru/images/blog/2022/06-17-69e7pt-dvorets-mira-i-soglasiya.JPG"></div>
+  </div>
+</section>
+
+<section class="tips">
+  <h2>💡 Советы туристам</h2>
+  <p>✅ <strong>Лучшее время:</strong> май–сентябрь — тёплая погода, цветущие парки.</p>
+  <p>✅ <strong>Зимой:</strong> берите самую тёплую одежду! Астана — одна из самых холодных столиц мира ❄️</p>
+  <p>✅ <strong>Транспорт:</strong> удобные такси (Яндекс Go, inDriver) и автобусы с картой Onay.</p>
+  <p>✅ <strong>Вечером:</strong> обязательно посмотрите на подсветку Байтерека и зданий на левом берегу.</p>
+</section>
+
+<footer>
+  <p>© 2026 Astana Guide | С любовью к столице Казахстана 💙</p>
+</footer>
+
+<script>
+  // Функция для плавного скролла к секции
+  function scrollToPlaces() {
+    const section = document.getElementById('places');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Функции для модальных окон
+  function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeModalOnBackground(event, modalId) {
+    if (event.target === event.currentTarget) {
+      closeModal(modalId);
+    }
+  }
+
+  // Закрытие по Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (modal.style.display === 'flex') {
+          modal.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+    }
+  });
+
+  // Тёмная тема
+  function toggleTheme() {
+    const body = document.body;
+    const btn = document.getElementById('themeToggle');
+
+    if (body.classList.contains('dark')) {
+      body.classList.remove('dark');
+      localStorage.setItem('astanaTheme', 'light');
+      btn.textContent = '🌙';
+    } else {
+      body.classList.add('dark');
+      localStorage.setItem('astanaTheme', 'dark');
+      btn.textContent = '☀️';
+    }
+  }
+
+  // Загрузка сохранённой темы
+  const savedTheme = localStorage.getItem('astanaTheme');
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark');
+    document.getElementById('themeToggle').textContent = '☀️';
+  } else if (savedTheme === 'light') {
+    document.body.classList.remove('dark');
+    document.getElementById('themeToggle').textContent = '🌙';
+  }
+
+  // Делаем глобальные функции доступными
+  window.scrollToPlaces = scrollToPlaces;
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+  window.closeModalOnBackground = closeModalOnBackground;
+  window.toggleTheme = toggleTheme;
+</script>
+
+</body>
+</html>
